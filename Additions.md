@@ -1,0 +1,9 @@
+# Addendum to Hardware Description
+Here is the diagram missing from the main page:
+![](https://drive.google.com/file/d/0B_E-BijOO-tcY2Rudl9IM0tBMjA/view?usp=sharing)
+
+I knew that my keypad had a 9-pin connector, so I had hoped that I could have input voltage on one pin and outputs on all the others. From there, I would have used gates to reduce the number of outputs to 5 or 6, which would have gone into the Arduino's analog inputs connected in parallel with pull-down resistors. I would have needed to use the analog inputs since nearly all of the digital inputs would have been used up by the LCD display. Unfortunately, very late into the project, I realized that the keypad was not wired this way. Instead, pushing a button on the keypad causes a circuit to close between two of the pins on the keypad (called a matrix configuration by the manufacturer). It's not possible to determine exactly which button is pressed by just having a common input and looking at the outputs; instead one would need to have at least 4 inputs and cycle through them rapidly to determine both the input and output corresponding to a specific key press. Since 4 output pins would not have been left on my Uno after connecting the display (and it was too late to purchase a different MCU board, such as a Mega), it would not have been possible for me to complete the project as I had intended with the equipment I had (unless I had realized the problem with the keypad much earlier).
+
+The display's chip select pin is basically just an enable pin. The E pin (called "falling edge" in my main wiki page) is really just the clock pin. The display can have input signals at a maximum frequency of 60 MHz, which is well above the Uno's CPU clock speed of 16 MHz. However, I had planned to have the clock speed set in the range between 0.1 KHz and 1 MHz, so that my Uno would not be bogged down by constant interrupts.
+
+# Addendum to Software Description
